@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Undiet — Anti-Inflammatory Meals for People Who Don't Have Time to Meal Prep</title>
+<meta name="description" content="15-minute anti-inflammatory recipes and no-BS wellness habits for people with a real job and a real kitchen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --ink:#22301E;
+    --forest:#2F4A2C;
+    --yolk:#E8A93B;
+    --clay:#B5502E;
+    --line: rgba(34,48,30,0.14);
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{ font-family:'Fraunces', serif; }
+  a{ color:inherit; }
+  img{max-width:100%; display:block;}
+
+  /* -------- Top bar -------- */
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 32px; border-bottom:1px solid var(--line);
+    position:sticky; top:0; background:var(--paper); z-index:50;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.4rem;
+    letter-spacing:-0.01em; display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{ color:var(--clay); }
+  nav{ display:flex; gap:28px; font-size:0.92rem; font-weight:500; }
+  nav a{ text-decoration:none; opacity:0.8; }
+  nav a:hover{ opacity:1; }
+  .topbar-cta{
+    background:var(--forest); color:var(--paper); padding:9px 18px;
+    border-radius:2px; text-decoration:none; font-size:0.85rem; font-weight:600;
+  }
+  @media (max-width:760px){ nav{display:none;} }
+
+  /* -------- Hero -------- */
+  .hero{
+    max-width:1100px; margin:0 auto; padding:64px 32px 40px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+  }
+  .kicker{
+    font-size:0.78rem; text-transform:uppercase; letter-spacing:0.12em;
+    color:var(--clay); font-weight:700; margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 4.2vw, 3.3rem); font-weight:600; line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{ font-style:italic; color:var(--forest); }
+  .hero p{ margin-top:18px; font-size:1.08rem; max-width:46ch; opacity:0.85; }
+  .hero-actions{ margin-top:26px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--clay); color:#fff; padding:13px 24px; text-decoration:none;
+    font-weight:600; border-radius:2px; font-size:0.95rem;
+  }
+  .btn-ghost{
+    border:1px solid var(--line); padding:13px 24px; text-decoration:none;
+    font-weight:600; font-size:0.95rem; border-radius:2px;
+  }
+  .hero-visual{
+    background:var(--forest); border-radius:4px; aspect-ratio:4/5;
+    display:flex; align-items:flex-end; padding:26px; position:relative; overflow:hidden;
+  }
+  .hero-visual::before{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 30% 20%, rgba(232,169,59,0.35), transparent 55%);
+  }
+  .hero-visual .tag{
+    background:var(--yolk); color:var(--ink); font-weight:700; font-size:0.85rem;
+    padding:8px 14px; border-radius:2px; position:relative;
+  }
+  @media (max-width:820px){ .hero{grid-template-columns:1fr;} .hero-visual{order:-1; aspect-ratio:16/9;} }
+
+  /* -------- Ad slot -------- */
+  .ad-slot{
+    max-width:1100px; margin:8px auto; padding:0 32px;
+  }
+  .ad-slot .frame{
+    border:1px dashed var(--line); border-radius:3px; padding:14px;
+    display:flex; align-items:center; justify-content:center;
+    min-height:90px; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:rgba(34,48,30,0.45); background:rgba(255,255,255,0.4);
+  }
+  .ad-slot.leaderboard { margin-top:8px; margin-bottom:8px; }
+  .ad-slot.in-feed .frame{ min-height:70px; }
+
+  /* -------- Section headers -------- */
+  .section{ max-width:1100px; margin:0 auto; padding:56px 32px; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:28px; border-bottom:2px solid var(--ink); padding-bottom:14px;
+  }
+  .section-head h2{ font-size:1.7rem; font-weight:600; }
+  .section-head .count{ font-size:0.85rem; opacity:0.6; font-weight:500; }
+
+  /* -------- Recipe cards -------- */
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:620px){ .grid{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:4px;
+    overflow:hidden; text-decoration:none; color:var(--ink); display:flex; flex-direction:column;
+  }
+  .card-media{
+    background:var(--forest); aspect-ratio:4/3; position:relative;
+    display:flex; align-items:flex-end; padding:14px;
+  }
+  .card-media .badge{
+    background:var(--paper); font-size:0.72rem; font-weight:700; padding:5px 10px;
+    border-radius:2px;
+  }
+  .card-body{ padding:18px 18px 22px; flex:1; display:flex; flex-direction:column; }
+  .card-meta{
+    display:flex; gap:12px; font-size:0.75rem; text-transform:uppercase;
+    letter-spacing:0.06em; opacity:0.55; font-weight:600; margin-bottom:10px;
+  }
+  .card h3{ font-size:1.15rem; font-weight:600; line-height:1.25; margin-bottom:8px; }
+  .card p{ font-size:0.9rem; opacity:0.75; flex:1; }
+  .card-foot{
+    margin-top:14px; font-size:0.8rem; font-weight:700; color:var(--clay);
+  }
+
+  /* -------- Habit list (numbered, justified since it's an ordered protocol) -------- */
+  .habits{ display:flex; flex-direction:column; }
+  .habit{
+    display:grid; grid-template-columns:56px 1fr; gap:20px; padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .habit:first-child{ padding-top:0; }
+  .habit .num{
+    font-family:'Fraunces', serif; font-size:1.6rem; color:var(--clay); font-weight:600;
+  }
+  .habit h3{ font-size:1.05rem; margin-bottom:6px; }
+  .habit p{ font-size:0.92rem; opacity:0.75; max-width:60ch; }
+
+  /* -------- Newsletter -------- */
+  .newsletter{
+    background:var(--forest); color:var(--paper); border-radius:4px;
+    padding:44px 40px; display:flex; justify-content:space-between; align-items:center;
+    gap:24px; flex-wrap:wrap;
+  }
+  .newsletter h2{ font-size:1.5rem; font-weight:600; max-width:20ch; }
+  .newsletter p{ opacity:0.8; margin-top:8px; font-size:0.92rem; max-width:40ch; }
+  .newsletter form{ display:flex; gap:10px; flex-wrap:wrap; }
+  .newsletter input{
+    padding:12px 14px; border:none; border-radius:2px; font-family:inherit; min-width:220px;
+  }
+  .newsletter button{
+    background:var(--yolk); border:none; padding:12px 20px; border-radius:2px;
+    font-weight:700; cursor:pointer; font-family:inherit;
+  }
+
+  footer{
+    border-top:1px solid var(--line); margin-top:40px; padding:36px 32px;
+    max-width:1100px; margin-left:auto; margin-right:auto;
+    display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap;
+    font-size:0.82rem; opacity:0.7;
+  }
+  footer .disclosure{ max-width:52ch; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">The Undiet<span class="dot">.</span></div>
+  <nav>
+    <a href="#recipes">Recipes</a>
+    <a href="#habits">Habits</a>
+    <a href="#gear">Gear We Trust</a>
+    <a href="#about">About</a>
+  </nav>
+  <a class="topbar-cta" href="#newsletter">Get the weekly list</a>
+</div>
+
+<section class="hero">
+  <div>
+    <div class="kicker">No juice cleanses. No 6am. No inventory in this kitchen either.</div>
+    <h1>Anti-inflammatory food for people who <em>have a job.</em></h1>
+    <p>Fifteen-minute recipes, honest supplement reviews, and habits that survive a real week — written by people who also hate meal-prepping five chicken breasts on a Sunday.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#recipes">Browse recipes</a>
+      <a class="btn-ghost" href="#habits">See the habit list</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <span class="tag">This week: cottage cheese breakfast tacos</span>
+  </div>
+</section>
+
+<!-- AD SLOT: Leaderboard, above the fold -->
+<div class="ad-slot leaderboard">
+  <div class="frame">Ad slot — 728×90 leaderboard (AdSense display unit)</div>
+</div>
+
+<section class="section" id="recipes">
+  <div class="section-head">
+    <h2>Latest recipes</h2>
+    <span class="count">6 this week</span>
+  </div>
+  <div class="grid">
+
+    <a class="card" href="#">
+      <div class="card-media"><span class="badge">20 min</span></div>
+      <div class="card-body">
+        <div class="card-meta"><span>Trending</span><span>·</span><span>Breakfast</span></div>
+        <h3>Cottage Cheese Breakfast Tacos (Baked, Not Fried)</h3>
+        <p>The viral high-protein taco shell, minus the mess — mixed with egg white and baked flat.</p>
+        <div class="card-foot">Get the recipe →</div>
+      </div>
+    </a>
+
+    <a class="card" href="#">
+      <div class="card-media"><span class="badge">15 min</span></div>
+      <div class="card-body">
+        <div class="card-meta"><span>Gut health</span><span>·</span><span>Lunch</span></div>
+        <h3>Sisig-Style Grain Bowl with Quick Pickled Onions</h3>
+        <p>The pickled-everything trend done right — 30-minute onions, instant "chef vibes."</p>
+        <div class="card-foot">Get the recipe →</div>
+      </div>
+    </a>
+
+    <a class="card" href="#">
+      <div class="card-media"><span class="badge">15 min</span></div>
+      <div class="card-body">
+        <div class="card-meta"><span>High protein</span><span>·</span><span>Dinner</span></div>
+        <h3>Cozy High-Protein Chicken Burrito Bowl</h3>
+        <p>Rice, grilled chicken, black beans, corn, avocado — built for the "protein but comfort food" wave.</p>
+        <div class="card-foot">Get the recipe →</div>
+      </div>
+    </a>
+
+    <a class="card" href="#">
+      <div class="card-media"><span class="badge">10 min</span></div>
+      <div class="card-body">
+        <div class="card-meta"><span>Snack</span><span>·</span><span>Savory</span></div>
+        <h3>Savory Snack Plate: The Anti-Sweet Trend</h3>
+        <p>Pickles, goat cheese, olives, seedy crackers — "girl dinner" energy, gut-friendly ingredients.</p>
+        <div class="card-foot">Get the recipe →</div>
+      </div>
+    </a>
+
+    <a class="card" href="#">
+      <div class="card-media"><span class="badge">5 min</span></div>
+      <div class="card-body">
+        <div class="card-meta"><span>Dessert</span><span>·</span><span>No-bake</span></div>
+        <h3>Yogurt Tiramisu (The TikTok Version, Lightened Up)</h3>
+        <p>Greek yogurt, Biscoff, espresso — the most-shared dessert of the year, minus half the sugar.</p>
+        <div class="card-foot">Get the recipe →</div>
+      </div>
+    </a>
+
+    <a class="card" href="#">
+      <div class="card-media"><span class="badge">10 min</span></div>
+      <div class="card-body">
+        <div class="card-meta"><span>Appliance hack</span><span>·</span><span>Dinner</span></div>
+        <h3>Air Fryer Dump-and-Bake Crispy Dumplings</h3>
+        <p>Minimum effort, maximum crunch — the appliance does the work trend, weeknight-ready.</p>
+        <div class="card-foot">Get the recipe →</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- AD SLOT: In-feed native, between content blocks -->
+<div class="ad-slot in-feed">
+  <div class="frame">Ad slot — in-feed native unit (AdSense / affiliate placement)</div>
+</div>
+
+<section class="section" id="habits">
+  <div class="section-head">
+    <h2>This week's habit stack</h2>
+    <span class="count">5-step protocol</span>
+  </div>
+  <div class="habits">
+    <div class="habit">
+      <div class="num">01</div>
+      <div>
+        <h3>Front-load protein before 10am</h3>
+        <p>Cuts the 3pm crash that sends you to the vending machine. Doesn't require a shake — two eggs works.</p>
+      </div>
+    </div>
+    <div class="habit">
+      <div class="num">02</div>
+      <div>
+        <h3>One "boring" vegetable at lunch</h3>
+        <p>Pick one you don't have to think about — cucumber, carrots, whatever's already cut.</p>
+      </div>
+    </div>
+    <div class="habit">
+      <div class="num">03</div>
+      <div>
+        <h3>Walk after the biggest meal of the day</h3>
+        <p>Ten minutes. Not a workout — just off the couch and around the block.</p>
+      </div>
+    </div>
+    <div class="habit">
+      <div class="num">04</div>
+      <div>
+        <h3>Swap one soda for sparkling + citrus</h3>
+        <p>Keeps the ritual, drops the sugar. Doesn't have to be every drink, just one.</p>
+      </div>
+    </div>
+    <div class="habit">
+      <div class="num">05</div>
+      <div>
+        <h3>Lights down an hour before bed</h3>
+        <p>Inflammation and sleep are more linked than most diet advice admits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gear">
+  <div class="section-head">
+    <h2>The Undiet Reset</h2>
+    <span class="count">Digital · $19</span>
+  </div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center;">
+    <div>
+      <p style="font-size:1.02rem; opacity:0.85; max-width:52ch;">A 14-day, no-cook-more-than-20-minutes meal plan built entirely around this week's trending, gut-friendly ingredients — cottage cheese, pickled everything, high-protein bowls. PDF + printable grocery list. Nothing to ship, nothing to restock.</p>
+      <div class="hero-actions" style="margin-top:22px;">
+        <a class="btn-primary" href="#">Get the plan — $19</a>
+      </div>
+      <p style="font-size:0.78rem; opacity:0.5; margin-top:12px;">Sold and delivered automatically through Gumroad/Payhip — no inventory, no shipping, instant download.</p>
+    </div>
+    <div class="hero-visual" style="aspect-ratio:1/1;">
+      <span class="tag">14 Days · 1 Grocery List · 0 Guesswork</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="newsletter">
+  <div class="newsletter">
+    <div>
+      <h2>One email, every Sunday. Five recipes, one habit.</h2>
+      <p>No spam, no 40-day challenges. Just what we're cooking, unsubscribe whenever.</p>
+    </div>
+    <form onsubmit="return false;">
+      <input type="email" placeholder="you@email.com" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="disclosure">
+    © 2026 The Undiet. This site may earn a commission from links to kitchen tools and supplements we recommend, and displays advertising through Google AdSense. We only link things we'd actually buy.
+  </div>
+  <div id="about">
+    <a href="#">About</a> · <a href="#">Contact</a> · <a href="#">Privacy</a>
+  </div>
+</footer>
+
+</body>
+</html>
